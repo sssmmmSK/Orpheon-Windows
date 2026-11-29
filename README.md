@@ -19,11 +19,12 @@ The UI currently wires:
 
 ## Build and verification status
 
-GitHub Actions successfully packaged Windows x64 EXE and MSI installers in [Build #41](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/45785632851). The [Build #41 artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/45785632851/artifacts/15100588146) was downloaded and inspected on 26 November 2026: it contains `MySpoti-0.1.0.exe` (72,877,056 bytes) and `MySpoti-0.1.0.msi` (72,209,853 bytes). The EXE PE header identifies an x64 (AMD64) binary, and the MSI contains the `x64;1033` template marker. The artifact is retained until 10 December 2026. The ZIP SHA-256 is `fdb573168d433d444158819597403cb81722498a0a90f2b347a213a48d718ee9`.
+GitHub Actions successfully packaged Windows x64 EXE and MSI installers in [Build #42](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198). The [Build #42 artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198/artifacts/15254402939) was downloaded and inspected on 29 November 2026: it contains `MySpoti-0.1.0.exe` (72,877,056 bytes) and `MySpoti-0.1.0.msi` (72,209,853 bytes). The EXE PE header identifies an x64 (AMD64) binary, and the MSI contains the `x64;1033` template marker. The artifact is retained until 12 December 2026.
 
 SHA-256:
-- EXE: `c024bb2e92d42d29e88926789a1ed5dc587446ffd4a8622f324c0baa4878c4f0`
-- MSI: `5442fe39bf3142ead78c1b147e0fe43c554b511883b0fcb33bf0a1baf5eac698`
+- ZIP: `e48fa38739e702d8ec0350727f3e806dd3415cf3c1cd5101dd801f5ae9ea8d46`
+- EXE: `6658353eed67810a846e256c76c3dc60c0649ff317769077bc2ca7125c6ca51d`
+- MSI: `81e1c1b631e1e91f441a84d55aef5571cf02268aabaab80f41507ab145381e24`
 
 A successful CI package build confirms compilation and installer packaging only. It does **not** prove that Spotify sign-in, DRM/Widevine playback, or playback on a user's Windows PC works. Those still require an end-to-end test with the user's browser, network and Spotify account. Spotify Free compatibility is a test target, not a verified guarantee.
 
