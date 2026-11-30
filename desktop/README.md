@@ -4,7 +4,7 @@ This branch is an early GPL-3.0 Windows desktop port of the original MySpoti/Orp
 
 ## Latest verified package
 
-[Build #42](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198) completed successfully on 28 November 2026. Its [Actions artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198/artifacts/15254402939) was downloaded and inspected on 29 November 2026: `MySpoti-0.1.0.exe` is 72,877,056 bytes (PE x64/AMD64), and `MySpoti-0.1.0.msi` is 72,209,853 bytes (contains MSI template marker `x64;1033`). The artifact expires on 12 December 2026. ZIP SHA-256: `e48fa38739e702d8ec0350727f3e806dd3415cf3c1cd5101dd801f5ae9ea8d46`.
+[Build #42](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198) completed successfully on 28 November 2026. Its [Actions artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198/artifacts/15254402939) was downloaded and inspected on 30 November 2026: `MySpoti-0.1.0.exe` is 72,877,056 bytes (PE x64/AMD64), and `MySpoti-0.1.0.msi` is 72,209,853 bytes (contains MSI template marker `x64;1033`). The artifact expires on 12 December 2026. ZIP SHA-256: `e48fa38739e702d8ec0350727f3e806dd3415cf3c1cd5101dd801f5ae9ea8d46`.
 
 Installer SHA-256:
 - EXE: `6658353eed67810a846e256c76c3dc60c0649ff317769077bc2ca7125c6ca51d`
