@@ -35,12 +35,23 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import app.myspoti.api.Track
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 private val Background = Color(0xFF090A0C)
 private val Panel = Color(0xFF111318)
 private val Accent = Color(0xFFD6FF6B)
 private val Muted = Color(0xFF8A8D96)
+
+/** Preserve coroutine cancellation instead of reporting it as an ordinary UI error. */
+private suspend fun <T> runCatchingCancellable(block: suspend () -> T): Result<T> =
+    try {
+        Result.success(block())
+    } catch (cancel: CancellationException) {
+        throw cancel
+    } catch (error: Exception) {
+        Result.failure(error)
+    }
 
 fun main() = application {
     val runtime = DesktopRuntime()
@@ -73,7 +84,7 @@ private fun MySpotiDesktopShell(runtime: DesktopRuntime) {
         val offset = if (reset) 0 else likedNextOffset ?: return
         libraryLoading = true
         scope.launch {
-            runCatching { runtime.likedTracks(offset, 50) }
+            runCatchingCancellable { runtime.likedTracks(offset, 50) }
                 .onSuccess { page ->
                     likedTracks = if (reset) page.items else likedTracks + page.items
                     likedNextOffset = page.nextOffset
@@ -162,7 +173,7 @@ private fun MySpotiDesktopShell(runtime: DesktopRuntime) {
                         Button(
                             onClick = {
                                 scope.launch {
-                                    runCatching { runtime.searchTracks(query) }
+                                    runCatchingCancellable { runtime.searchTracks(query) }
                                         .onSuccess { results = it; searchMessage = if (it.isEmpty()) "Ничего не найдено" else "" }
                                         .onFailure { searchMessage = it.message ?: "Ошибка поиска" }
                                 }
@@ -215,7 +226,7 @@ private fun MySpotiDesktopShell(runtime: DesktopRuntime) {
                                             enabled = connection == ConnectionState.Connected,
                                             onClick = {
                                                 scope.launch {
-                                                    runCatching { runtime.saveTrack(track) }
+                                                    runCatchingCancellable { runtime.saveTrack(track) }
                                                         .onFailure { searchMessage = it.message ?: "Не удалось добавить в любимые" }
                                                 }
                                             },
@@ -225,7 +236,7 @@ private fun MySpotiDesktopShell(runtime: DesktopRuntime) {
                                         enabled = connection == ConnectionState.Connected,
                                         onClick = {
                                             scope.launch {
-                                                runCatching { runtime.playTrack(track) }
+                                                runCatchingCancellable { runtime.playTrack(track) }
                                                     .onFailure {
                                                         if (section == "library") libraryMessage = it.message ?: "Не удалось запустить"
                                                         else searchMessage = it.message ?: "Не удалось запустить"
