@@ -19,11 +19,12 @@ The UI currently wires:
 
 ## Build and verification status
 
-GitHub Actions successfully packaged Windows x64 EXE and MSI installers in [Build #42](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198). The [Build #42 artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198/artifacts/15254402939) was downloaded and inspected on 30 November 2026: it contains `MySpoti-0.1.0.exe` (72,877,056 bytes) and `MySpoti-0.1.0.msi` (72,209,853 bytes). The EXE PE header identifies an x64 (AMD64) binary, and the MSI contains the `x64;1033` template marker. The artifact is retained until 12 December 2026.
+GitHub Actions successfully packaged Windows x64 EXE and MSI installers in [Build #43](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46609180822). The [Build #43 artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46609180822/artifacts/15468150332) was downloaded and inspected on 2 December 2026: it contains `MySpoti-0.1.0.exe` (72,885,248 bytes) and `MySpoti-0.1.0.msi` (72,218,045 bytes). The EXE PE header identifies an x64 (AMD64) binary, and the MSI contains the `x64;1033` template marker. The artifact is retained until 15 December 2026.
 
 SHA-256:
-- EXE: `6658353eed67810a846e256c76c3dc60c0649ff317769077bc2ca7125c6ca51d`
-- MSI: `81e1c1b631e1e91f441a84d55aef5571cf02268aabaab80f41507ab145381e24`
+- ZIP: `186192d7f3aa81ea0a75724257822f04bfe101bdfd9ad224f505c0a366e55685`
+- EXE: `d12a2eaa13938350d9a1f2de9c281c53c02f20081dce0ed73964cb38f98bf583`
+- MSI: `e9e59468e75d6f634727c486a4860c97902f76cd12126efd32db2dc380471a00`
 
 A successful CI package build confirms compilation and installer packaging only. It does **not** prove that Spotify sign-in, DRM/Widevine playback, or playback on a user's Windows PC works. Those still require an end-to-end test with the user's browser, network and Spotify account. Spotify Free compatibility is a test target, not a verified guarantee.
 
