@@ -4,11 +4,11 @@ This branch is an early GPL-3.0 Windows desktop port of the original MySpoti/Orp
 
 ## Latest verified package
 
-[Build #42](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198) completed successfully on 28 November 2026. Its [Actions artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46124207198/artifacts/15254402939) was downloaded and inspected on 30 November 2026: `MySpoti-0.1.0.exe` is 72,877,056 bytes (PE x64/AMD64), and `MySpoti-0.1.0.msi` is 72,209,853 bytes (contains MSI template marker `x64;1033`). The artifact expires on 12 December 2026. ZIP SHA-256: `e48fa38739e702d8ec0350727f3e806dd3415cf3c1cd5101dd801f5ae9ea8d46`.
+[Build #43](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46609180822) completed successfully on 1 December 2026. Its [Actions artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46609180822/artifacts/15468150332) was downloaded and inspected on 2 December 2026: `MySpoti-0.1.0.exe` is 72,885,248 bytes (PE x64/AMD64), and `MySpoti-0.1.0.msi` is 72,218,045 bytes (contains MSI template marker `x64;1033`). The artifact expires on 15 December 2026. ZIP SHA-256: `186192d7f3aa81ea0a75724257822f04bfe101bdfd9ad224f505c0a366e55685`.
 
 Installer SHA-256:
-- EXE: `6658353eed67810a846e256c76c3dc60c0649ff317769077bc2ca7125c6ca51d`
-- MSI: `81e1c1b631e1e91f441a84d55aef5571cf02268aabaab80f41507ab145381e24`
+- EXE: `d12a2eaa13938350d9a1f2de9c281c53c02f20081dce0ed73964cb38f98bf583`
+- MSI: `e9e59468e75d6f634727c486a4860c97902f76cd12126efd32db2dc380471a00`
 
 The current Compose Desktop UI is an early port, not a complete copy of the Android MySpoti interface. It now has track search, a paged Liked Songs view (50 tracks per page), save-to-liked and basic playback controls. The app launches Microsoft Edge or Google Chrome with a dedicated profile. That browser window remains visible during sign-in and playback; hiding it or embedding the playback surface is not implemented yet. The complete library (playlists, albums, artists and folders), queue management, seeking, shuffle/repeat and volume controls remain unfinished.
 
