@@ -84,15 +84,19 @@ private fun MySpotiDesktopShell(runtime: DesktopRuntime) {
         val offset = if (reset) 0 else likedNextOffset ?: return
         libraryLoading = true
         scope.launch {
-            runCatchingCancellable { runtime.likedTracks(offset, 50) }
-                .onSuccess { page ->
-                    likedTracks = if (reset) page.items else likedTracks + page.items
-                    likedNextOffset = page.nextOffset
-                    likedTotal = page.total
-                    libraryMessage = ""
-                }
-                .onFailure { libraryMessage = it.message ?: "Не удалось загрузить медиатеку" }
-            libraryLoading = false
+            try {
+                runCatchingCancellable { runtime.likedTracks(offset, 50) }
+                    .onSuccess { page ->
+                        likedTracks = if (reset) page.items else likedTracks + page.items
+                        likedNextOffset = page.nextOffset
+                        likedTotal = page.total
+                        libraryMessage = ""
+                    }
+                    .onFailure { libraryMessage = it.message ?: "Не удалось загрузить медиатеку" }
+            } finally {
+                // Cancellation must also release the loading state so the user can retry.
+                libraryLoading = false
+            }
         }
     }
 
