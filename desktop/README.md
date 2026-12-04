@@ -4,11 +4,7 @@ This branch is an early GPL-3.0 Windows desktop port of the original MySpoti/Orp
 
 ## Latest verified package
 
-[Build #43](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46609180822) completed successfully on 1 December 2026. Its [Actions artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46609180822/artifacts/15468150332) was downloaded and inspected on 2 December 2026: `MySpoti-0.1.0.exe` is 72,885,248 bytes (PE x64/AMD64), and `MySpoti-0.1.0.msi` is 72,218,045 bytes (contains MSI template marker `x64;1033`). The artifact expires on 15 December 2026. ZIP SHA-256: `186192d7f3aa81ea0a75724257822f04bfe101bdfd9ad224f505c0a366e55685`.
-
-Installer SHA-256:
-- EXE: `d12a2eaa13938350d9a1f2de9c281c53c02f20081dce0ed73964cb38f98bf583`
-- MSI: `e9e59468e75d6f634727c486a4860c97902f76cd12126efd32db2dc380471a00`
+[Build #44](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46841548493) completed successfully on 2 December 2026. Its [Actions artifact](https://github.com/sssmmmSK/Orpheon-Windows/actions/runs/46841548493/artifacts/15585595278) is available (ZIP size 143,164,576 bytes; SHA-256 `44b5443ebd8b2d4c4ed1fd543b0ec799b419f8fde8111ec860345a03a11547a3`) and expires on 16 December 2026. The CI job reports successful EXE/MSI packaging. The individual binaries have not been re-inspected in this update, and package success does not establish Spotify sign-in, DRM or playback functionality.
 
 The current Compose Desktop UI is an early port, not a complete copy of the Android MySpoti interface. It now has track search, a paged Liked Songs view (50 tracks per page), save-to-liked and basic playback controls. The app launches Microsoft Edge or Google Chrome with a dedicated profile. That browser window remains visible during sign-in and playback; hiding it or embedding the playback surface is not implemented yet. The complete library (playlists, albums, artists and folders), queue management, seeking, shuffle/repeat and volume controls remain unfinished.
 
