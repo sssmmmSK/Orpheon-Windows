@@ -53,7 +53,7 @@ async function launchSpotifyBrowser() {
       partition: "persist:orpheon-spotify",
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false,
+      sandbox: true,
       backgroundThrottling: false,
       autoplayPolicy: "no-user-gesture-required"
     }
@@ -128,7 +128,7 @@ function createWindow() {
       preload: path.join(__dirname, "preload.js"),
       contextIsolation: true,
       nodeIntegration: false,
-      sandbox: false
+      sandbox: true
     }
   });
 
