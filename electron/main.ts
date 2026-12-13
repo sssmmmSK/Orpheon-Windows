@@ -10,11 +10,31 @@ let spotifyView: WebContentsView | null = null;
 let spotifyLoginVisible = false;
 let spotifyReady = false;
 
+// Only expose commands used by the React UI. The page bridge also contains diagnostic
+// and service-discovery methods; those must never be reachable through the generic IPC.
+const rendererSpotifyCommands = new Set([
+  "volume.get",
+  "volume.set",
+  "library.contains",
+  "library.add",
+  "library.remove",
+  "library.likedTracks",
+  "search.tracks",
+  "player.play",
+  "player.pause",
+  "player.resume",
+  "player.seek",
+  "player.next",
+  "player.previous",
+  "player.setShuffle",
+  "player.setRepeat"
+]);
+
 function logDiagnostic(kind: string, details: unknown) {
   try {
     const logPath = path.join(app.getPath("userData"), "orpheon-diagnostics.log");
     const value = typeof details === "string" ? details : JSON.stringify(details);
-    fs.appendFileSync(logPath, `[${new Date().toISOString()}] ${kind}: ${value}\n`, "utf8");
+    fs.appendFileSync(logPath, `[${new Date().toISOString()}] ${kind}: ${value}\\n`, "utf8");
   } catch { /* diagnostics must never prevent startup */ }
 }
 
@@ -23,7 +43,7 @@ function showRendererFailure(message: string) {
   const escaped = message.slice(0, 1800).replace(/[&<>]/g, c => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;"
   }[c]!));
-  const html = `<div style="min-height:100vh;background:#090a0c;color:#eee;font:14px Segoe UI;padding:48px;box-sizing:border-box"><h2 style="color:#d6ff6b">Orpheon не смог загрузить интерфейс</h2><p>Скопируй текст ошибки и отправь его в ChatGPT:</p><pre style="white-space:pre-wrap;background:#17181d;padding:18px;border-radius:8px;color:#ffb4b4">${escaped}</pre><p>Журнал: %APPDATA%\\orpheon-windows\\orpheon-diagnostics.log</p></div>`;
+  const html = `<div style="min-height:100vh;background:#090a0c;color:#eee;font:14px Segoe UI;padding:48px;box-sizing:border-box"><h2 style="color:#d6ff6b">Orpheon не смог загрузить интерфейс</h2><p>Скопируй текст ошибки и отправь его в ChatGPT:</p><pre style="white-space:pre-wrap;background:#17181d;padding:18px;border-radius:8px;color:#ffb4b4">${escaped}</pre><p>Журнал: %APPDATA%\\\\orpheon-windows\\\\orpheon-diagnostics.log</p></div>`;
   void mainWindow.webContents.executeJavaScript(`document.body.innerHTML = ${JSON.stringify(html)};`).catch(() => undefined);
 }
 
@@ -151,7 +171,7 @@ function createWindow() {
   mainWindow.webContents.on("did-fail-load", (_event, code, description, url, isMainFrame) => {
     if (isMainFrame) {
       logDiagnostic("did-fail-load", { code, description, url });
-      showRendererFailure(`${code}: ${description}\n${url}`);
+      showRendererFailure(`${code}: ${description}\\n${url}`);
     }
   });
   mainWindow.webContents.on("render-process-gone", (_event, details) => {
@@ -185,6 +205,9 @@ ipcMain.handle("spotify:show-login", async () => {
   return { opened: true };
 });
 ipcMain.handle("spotify:command", async (_event, method: string, args?: Record<string, unknown>) => {
+  if (typeof method !== "string" || !rendererSpotifyCommands.has(method)) {
+    throw new Error("Команда Spotify недоступна из интерфейса Orpheon");
+  }
   if (!spotify) throw new Error("Сначала подключите Spotify");
   return spotify.call(method, args || {});
 });
